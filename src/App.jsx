@@ -7,6 +7,7 @@ function App() {
   const [catData, setCatData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [banList, setBanList] = useState([]);
+  const [history, setHistory] = useState([]);
 
   const addToBanList = (attribute) => {
     if (!banList.includes(attribute)) {
@@ -34,7 +35,10 @@ function App() {
 
       if (filteredData.length > 0) {
         const randomIndex = Math.floor(Math.random() * filteredData.length);
-        setCatData(filteredData[randomIndex]);
+        const selectedCat = filteredData[randomIndex];
+
+        setCatData(selectedCat);
+        setHistory((prevHistory) => [selectedCat, ...prevHistory]);
       } else {
         console.log('All results filtered out, retrying...');
         setCatData(null);
@@ -48,39 +52,63 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <h1>🐱 CatStumble</h1>
-      <p>Discover random cat breeds!</p>
-      <button onClick={fetchCat} disabled={isLoading}>{isLoading ? '⏳ Loading...' : '🔀 Discover!'}</button>
-      {catData?.breeds?.[0] && (
-        <div className="cat-card">
-          <img
-            src={catData.url}
-            alt={catData.breeds[0].name}
-            className="cat-image"
-          />
-          <h2
-            onClick={() => addToBanList(catData.breeds[0].name)}
-            className="clickable-attribute"
-            title="Click to ban this breed"
-          >
-            {catData.breeds[0].name} 🚫
-          </h2>
-          <p>
-            <strong>Origin: </strong>
-            <span
-              onClick={() => addToBanList(catData.breeds[0].origin)}
-              className="clickable-attribute"
-              title="Click to ban this origin"
-            >
-              {catData.breeds[0].origin} 🚫
-            </span>
-          </p>
-          <p><strong>Temperament:</strong> {catData.breeds[0].temperament}</p>
-          <p><strong>Life Span:</strong> {catData.breeds[0].life_span} years</p>
-        </div>
+    <div className="page-layout">
+      <div className="history-section">
+        <h3>📜 History</h3>
+        {history.length === 0 ? (
+          <p className="empty-history">No discoveries yet. Click Discover to start!</p>
+        ) : (
+          <div className="history-list">
+            {history.map((cat, index) => (
+              <div key={`${cat.id}-${index}`} className="history-item">
+                <img src={cat.url} alt={cat.breeds[0].name} className="history-image" />
+                <p className="history-name">{cat.breeds[0].name}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
-      )}
+      <div className="app">
+        <h1>🐱 CatStumble</h1>
+        <p>Discover random cat breeds!</p>
+        <button
+          className="discover-btn"
+          onClick={fetchCat}
+          disabled={isLoading}
+        >
+          {isLoading ? '⏳ Loading...' : '🔀 Discover!'}
+        </button>
+
+        {catData?.breeds?.[0] && (
+          <div className="cat-card">
+            <img
+              src={catData.url}
+              alt={catData.breeds[0].name}
+              className="cat-image"
+            />
+            <h2
+              onClick={() => addToBanList(catData.breeds[0].name)}
+              className="clickable-attribute"
+              title="Click to ban this breed"
+            >
+              {catData.breeds[0].name} 🚫
+            </h2>
+            <p>
+              <strong>Origin: </strong>
+              <span
+                onClick={() => addToBanList(catData.breeds[0].origin)}
+                className="clickable-attribute"
+                title="Click to ban this origin"
+              >
+                {catData.breeds[0].origin} 🚫
+              </span>
+            </p>
+            <p><strong>Temperament:</strong> {catData.breeds[0].temperament}</p>
+            <p><strong>Life Span:</strong> {catData.breeds[0].life_span} years</p>
+          </div>
+        )}
+      </div>
 
       <div className="ban-list-section">
         <h3>🚫 Ban List</h3>
@@ -102,6 +130,8 @@ function App() {
           </div>
         )}
       </div>
+
+
     </div>
   );
 }
