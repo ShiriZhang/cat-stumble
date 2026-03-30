@@ -1,5 +1,104 @@
+/* ============ GLOBAL ============ */
 .app {
   text-align: center;
   padding: 2rem;
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ============ DISCOVER BUTTON ============ */
+.discover-btn {
+  background-color: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin: 1rem 0;
+}
+
+.discover-btn:hover:not(:disabled) {
+  background-color: #5a4bd1;
+  transform: scale(1.05);
+}
+
+.discover-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============ CAT CARD ============ */
+.cat-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin: 1.5rem auto;
+  max-width: 500px;
+}
+
+.cat-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.clickable-attribute {
+  cursor: pointer;
+  color: #6c5ce7;
+  transition: color 0.2s, background-color 0.2s;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.clickable-attribute:hover {
+  background-color: #ffe0e0;
+  color: #d63031;
+}
+
+/* ============ BAN LIST ============ */
+.ban-list-section {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-top: 2px dashed #ddd;
+}
+
+.ban-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.ban-item {
+  background-color: #ff7675;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.ban-item:hover {
+  background-color: #d63031;
+  transform: scale(1.1);
+}
+
+.empty-ban {
+  color: #999;
+  font-style: italic;
 }
